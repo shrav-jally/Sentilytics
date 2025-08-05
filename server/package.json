@@ -1,0 +1,22 @@
+{
+  "name": "sem5proj",
+  "version": "1.0.0",
+  "description": "MERN Stack Application - Root",
+  "scripts": {
+    "server": "cd server && npm start",
+    "client": "cd server/client && npm start",
+    "dev": "cd server && npm run dev",
+    "install-server": "cd server && npm install",
+    "install-client": "cd server/client && npm install",
+    "install-all": "npm run install-server && npm run install-client"
+  },
+  "keywords": [
+    "mern",
+    "mongodb",
+    "express",
+    "react",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT"
+}
