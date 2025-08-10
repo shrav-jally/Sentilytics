@@ -57,7 +57,8 @@ const Login = () => {
   };
   
   const handleGoogleLogin = () => {
-    window.location.href = `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/auth/google`;
+    const apiBase = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+    window.location.href = `${apiBase.replace(/\/$/, '')}/auth/google`;
   };
 
   return (

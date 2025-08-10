@@ -1,12 +1,24 @@
 const express = require('express');
-const passport = require('passport');
+const { passport, hasGoogleCreds } = require('../config/passport');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+
+// If no credentials, expose endpoints that respond with 503
+if (!hasGoogleCreds) {
+  router.get('/', (req, res) => {
+    return res.status(503).json({ msg: 'Google OAuth not configured on server' });
+  });
+  router.get('/callback', (req, res) => {
+    return res.status(503).json({ msg: 'Google OAuth not configured on server' });
+  });
+  module.exports = router;
+  return;
+}
 
 // @route   GET /auth/google
 // @desc    Authenticate with Google
 // @access  Public
-router.get('/', passport.authenticate('google', { scope: ['profile', 'email'] }));
+router.get('/', passport.authenticate('google', { scope: ['profile', 'email'], prompt: 'select_account' }));
 
 // @route   GET /auth/google/callback
 // @desc    Google auth callback
